@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Study Tracker{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <header class="dashboard-header">
+        <div class="header-content">
+            <h1>Your Study Dashboard</h1>
+            <p>Track your progress and stay motivated</p>
+        </div>
+        <a href="{% url 'study_sessions:new_session' %}" class="btn btn-primary btn-lg">
+            <span class="btn-icon">+</span>
+            New Session
+        </a>
+    </header>
+
+    <div class="stats-grid">
+        <div class="stat-card glass-card">
+            <div class="stat-icon">⏱️</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ total_time }}</span>
+                <span class="stat-label">Total Study Time</span>
+            </div>
+        </div>
+        <div class="stat-card glass-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ session_count }}</span>
+                <span class="stat-label">Total Sessions</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="sessions-section">
+        <div class="section-header">
+            <h2>Recent Sessions</h2>
+            <a href="{% url 'study_sessions:analytics' %}" class="link-subtle">View Analytics →</a>
+        </div>
+
+        {% if sessions %}
+        <div class="sessions-list">
+            {% for session in sessions %}
+            <div class="session-card glass-card">
+                <div class="session-type-badge {{ session.session_type }}">
+                    {% if session.session_type == 'stopwatch' %}
+                    ⏱️ Stopwatch
+                    {% else %}
+                    ⏰ Timer
+                    {% endif %}
+                </div>
+                <div class="session-details">
+                    <span class="session-duration">{{ session.duration_formatted }}</span>
+                    <span class="session-date">{{ session.created_at|date:"M d, Y" }} at {{ session.created_at|time:"g:i A" }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state glass-card">
+            <div class="empty-icon">📚</div>
+            <h3>No sessions yet</h3>
+            <p>Start your first study session to begin tracking your progress!</p>
+            <a href="{% url 'study_sessions:new_session' %}" class="btn btn-primary">Start Studying</a>
+        </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

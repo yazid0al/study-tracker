@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}New Session - Study Tracker{% endblock %}
+
+{% block content %}
+<div class="session-page">
+    <div class="session-container glass-card">
+        <div class="session-mode-selector">
+            <button class="mode-btn active" data-mode="stopwatch" id="stopwatchModeBtn">
+                ⏱️ Stopwatch
+            </button>
+            <button class="mode-btn" data-mode="timer" id="timerModeBtn">
+                ⏰ Timer
+            </button>
+        </div>
+
+        <div class="timer-setup" id="timerSetup" style="display: none;">
+            <h3>Set Timer Duration</h3>
+            <div class="duration-inputs">
+                <div class="duration-input-group">
+                    <input type="number" id="timerHours" min="0" max="23" value="0" class="duration-input">
+                    <label>Hours</label>
+                </div>
+                <span class="duration-separator">:</span>
+                <div class="duration-input-group">
+                    <input type="number" id="timerMinutes" min="0" max="59" value="25" class="duration-input">
+                    <label>Minutes</label>
+                </div>
+                <span class="duration-separator">:</span>
+                <div class="duration-input-group">
+                    <input type="number" id="timerSeconds" min="0" max="59" value="0" class="duration-input">
+                    <label>Seconds</label>
+                </div>
+            </div>
+            <div class="quick-presets">
+                <button class="preset-btn" data-minutes="25">25 min</button>
+                <button class="preset-btn" data-minutes="30">30 min</button>
+                <button class="preset-btn" data-minutes="45">45 min</button>
+                <button class="preset-btn" data-minutes="60">1 hour</button>
+            </div>
+        </div>
+
+        <div class="timer-display" id="timerDisplay">
+            <div class="time-digits">
+                <span id="hours">00</span>
+                <span class="time-separator">:</span>
+                <span id="minutes">00</span>
+                <span class="time-separator">:</span>
+                <span id="seconds">00</span>
+            </div>
+            <div class="session-status" id="sessionStatus">Ready to start</div>
+        </div>
+
+        <div class="timer-controls">
+            <button class="control-btn start-btn" id="startBtn">
+                <span class="control-icon">▶</span>
+                Start
+            </button>
+            <button class="control-btn pause-btn" id="pauseBtn" style="display: none;">
+                <span class="control-icon">⏸</span>
+                Pause
+            </button>
+            <button class="control-btn resume-btn" id="resumeBtn" style="display: none;">
+                <span class="control-icon">▶</span>
+                Resume
+            </button>
+            <button class="control-btn stop-btn" id="stopBtn" style="display: none;">
+                <span class="control-icon">⏹</span>
+                Stop & Save
+            </button>
+            <button class="control-btn reset-btn" id="resetBtn" style="display: none;">
+                <span class="control-icon">↺</span>
+                Reset
+            </button>
+        </div>
+
+        <a href="{% url 'study_sessions:home' %}" class="back-link">← Back to Dashboard</a>
+    </div>
+</div>
+
+<div class="modal" id="sessionCompleteModal" style="display: none;">
+    <div class="modal-content glass-card">
+        <div class="modal-icon">🎉</div>
+        <h2>Session Complete!</h2>
+        <p class="modal-duration">You studied for <span id="finalDuration">00:00:00</span></p>
+        <div class="modal-actions">
+            <a href="{% url 'study_sessions:home' %}" class="btn btn-primary">View Dashboard</a>
+            <button class="btn btn-outline" id="newSessionBtn">New Session</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const csrfToken = '{{ csrf_token }}';
+    const saveSessionUrl = '{% url "study_sessions:save_session" %}';
+</script>
+<script src="{% static 'js/session.js' %}"></script>
+{% endblock %}
