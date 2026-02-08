@@ -6,6 +6,20 @@
 {% block content %}
 <div class="session-page">
     <div class="session-container glass-card">
+        <div class="material-selector-section">
+            <label for="materialSelect">What are you studying?</label>
+            <div class="material-select-wrapper">
+                <select id="materialSelect" class="material-select">
+                    <option value="">-- Select Material (Optional) --</option>
+                    {% for material in materials %}
+                    <option value="{{ material.id }}" data-color="{{ material.color }}">{{ material.name }}</option>
+                    {% endfor %}
+                </select>
+                <a href="{% url 'study_sessions:materials' %}" class="manage-materials-btn"
+                    title="Manage Materials">⚙️</a>
+            </div>
+        </div>
+
         <div class="session-mode-selector">
             <button class="mode-btn active" data-mode="stopwatch" id="stopwatchModeBtn">
                 ⏱️ Stopwatch
@@ -42,6 +56,9 @@
         </div>
 
         <div class="timer-display" id="timerDisplay">
+            <button class="fullscreen-btn" id="fullscreenBtn" title="Toggle Fullscreen">
+                <span class="fullscreen-icon" id="fullscreenIcon">⛶</span>
+            </button>
             <div class="time-digits">
                 <span id="hours">00</span>
                 <span class="time-separator">:</span>

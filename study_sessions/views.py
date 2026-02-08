@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
@@ -8,12 +8,12 @@ from django.db.models import Sum
 from django.db.models.functions import TruncDate
 import json
 
-from .models import StudySession
+from .models import StudySession, Material
 
 
 @login_required
 def home_view(request):
-    sessions = StudySession.objects.filter(user=request.user)[:10]
+    sessions = StudySession.objects.filter(user=request.user).select_related('material')[:10]
     total_time = StudySession.objects.filter(user=request.user).aggregate(
         total=Sum('duration')
     )['total'] or 0
@@ -33,8 +33,10 @@ def home_view(request):
 @login_required
 def new_session_view(request):
     session_type = request.GET.get('type', 'stopwatch')
+    materials = Material.objects.filter(user=request.user)
     return render(request, 'sessions/session.html', {
         'session_type': session_type,
+        'materials': materials,
     })
 
 
@@ -47,6 +49,12 @@ def save_session_view(request):
         duration = int(data.get('duration', 0))
         started_at = datetime.fromisoformat(data.get('started_at').replace('Z', '+00:00'))
         ended_at = datetime.fromisoformat(data.get('ended_at').replace('Z', '+00:00'))
+        material_id = data.get('material_id')
+        
+        # Get material if provided
+        material = None
+        if material_id:
+            material = Material.objects.filter(id=material_id, user=request.user).first()
         
         session = StudySession.objects.create(
             user=request.user,
@@ -54,6 +62,7 @@ def save_session_view(request):
             duration=duration,
             started_at=started_at,
             ended_at=ended_at,
+            material=material,
         )
         
         return JsonResponse({
@@ -146,3 +155,36 @@ def analytics_data_view(request):
             'timer': round(timer_time / 60, 1),
         }
     })
+
+
+# ========================================
+# MATERIALS VIEWS
+# ========================================
+
+@login_required
+def materials_list_view(request):
+    materials = Material.objects.filter(user=request.user)
+    return render(request, 'sessions/materials.html', {'materials': materials})
+
+
+@login_required
+@require_POST
+def material_create_view(request):
+    name = request.POST.get('name', '').strip()
+    color = request.POST.get('color', '#6366f1')
+    
+    if name:
+        # Check if material with same name exists
+        if not Material.objects.filter(user=request.user, name=name).exists():
+            Material.objects.create(user=request.user, name=name, color=color)
+    
+    return redirect('study_sessions:materials')
+
+
+@login_required
+@require_POST
+def material_delete_view(request, material_id):
+    material = get_object_or_404(Material, id=material_id, user=request.user)
+    material.delete()
+    return redirect('study_sessions:materials')
+

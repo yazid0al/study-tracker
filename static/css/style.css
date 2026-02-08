@@ -40,7 +40,9 @@
 }
 
 /* Reset & Base */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -253,6 +255,7 @@ body {
         opacity: 0;
         transform: translateY(-10px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -691,12 +694,14 @@ body {
     transition: all 0.2s ease;
 }
 
-.start-btn, .resume-btn {
+.start-btn,
+.resume-btn {
     background: var(--success);
     color: white;
 }
 
-.start-btn:hover, .resume-btn:hover {
+.start-btn:hover,
+.resume-btn:hover {
     background: #0d9668;
     transform: translateY(-2px);
 }
@@ -761,8 +766,13 @@ body {
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 .modal-content {
@@ -959,5 +969,301 @@ body {
     .duration-input {
         width: 60px;
         font-size: 1.25rem;
+    }
+}
+
+/* ========================================
+   FULLSCREEN MODE
+   ======================================== */
+.fullscreen-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 10;
+}
+
+.fullscreen-btn:hover {
+    background: var(--accent-primary);
+    transform: scale(1.1);
+}
+
+.fullscreen-icon {
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.timer-display {
+    position: relative;
+}
+
+/* Fullscreen mode styles */
+.timer-display.fullscreen-mode {
+    background: var(--bg-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    padding: 2rem;
+}
+
+.timer-display.fullscreen-mode .time-digits {
+    font-size: 12rem;
+    line-height: 1;
+}
+
+.timer-display.fullscreen-mode .session-status {
+    font-size: 1.5rem;
+    margin-top: 2rem;
+}
+
+.timer-display.fullscreen-mode .fullscreen-btn {
+    top: 2rem;
+    right: 2rem;
+    width: 56px;
+    height: 56px;
+}
+
+.timer-display.fullscreen-mode .fullscreen-icon {
+    font-size: 2rem;
+}
+
+@media (max-width: 768px) {
+    .timer-display.fullscreen-mode .time-digits {
+        font-size: 5rem;
+    }
+
+    .timer-display.fullscreen-mode .session-status {
+        font-size: 1.25rem;
+    }
+}
+
+/* ========================================
+   MATERIAL SELECTOR & BADGES
+   ======================================== */
+.material-selector-section {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.material-selector-section label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.material-select-wrapper {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.material-select {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.material-select:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+}
+
+.manage-materials-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 1.25rem;
+    transition: all 0.2s ease;
+}
+
+.manage-materials-btn:hover {
+    background: var(--accent-primary);
+    transform: scale(1.05);
+}
+
+.session-card-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+}
+
+.session-material-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 16px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid;
+}
+
+/* ========================================
+   MATERIALS PAGE
+   ======================================== */
+.materials-page {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.materials-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.materials-header .header-content h1 {
+    font-size: 1.75rem;
+    margin-bottom: 0.25rem;
+}
+
+.materials-header .header-content p {
+    color: var(--text-secondary);
+}
+
+.materials-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.add-material-card {
+    padding: 1.5rem;
+}
+
+.add-material-card h2 {
+    font-size: 1.125rem;
+    margin-bottom: 1rem;
+}
+
+.add-material-form .form-row {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.add-material-form .form-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.add-material-form .color-group {
+    flex: 0;
+    min-width: auto;
+}
+
+.color-input {
+    width: 50px;
+    height: 44px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 4px;
+    cursor: pointer;
+    background: var(--bg-secondary);
+}
+
+.materials-list-section h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.materials-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.material-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+}
+
+.material-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.material-color-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.material-name {
+    font-weight: 600;
+}
+
+.material-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.session-count {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.delete-form {
+    display: inline;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.delete-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+    .materials-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .add-material-form .form-row {
+        flex-direction: column;
+    }
+
+    .add-material-form .form-group {
+        width: 100%;
     }
 }

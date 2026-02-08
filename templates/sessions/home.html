@@ -42,16 +42,25 @@
         <div class="sessions-list">
             {% for session in sessions %}
             <div class="session-card glass-card">
-                <div class="session-type-badge {{ session.session_type }}">
-                    {% if session.session_type == 'stopwatch' %}
-                    ⏱️ Stopwatch
-                    {% else %}
-                    ⏰ Timer
+                <div class="session-card-left">
+                    <div class="session-type-badge {{ session.session_type }}">
+                        {% if session.session_type == 'stopwatch' %}
+                        ⏱️ Stopwatch
+                        {% else %}
+                        ⏰ Timer
+                        {% endif %}
+                    </div>
+                    {% if session.material %}
+                    <div class="session-material-badge"
+                        style="background: {{ session.material.color }}20; color: {{ session.material.color }}; border-color: {{ session.material.color }};">
+                        📚 {{ session.material.name }}
+                    </div>
                     {% endif %}
                 </div>
                 <div class="session-details">
                     <span class="session-duration">{{ session.duration_formatted }}</span>
-                    <span class="session-date">{{ session.created_at|date:"M d, Y" }} at {{ session.created_at|time:"g:i A" }}</span>
+                    <span class="session-date">{{ session.created_at|date:"M d, Y" }} at {{ session.created_at|time:"g:i
+                        A" }}</span>
                 </div>
             </div>
             {% endfor %}

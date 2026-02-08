@@ -31,11 +31,16 @@ const presetBtns = document.querySelectorAll('.preset-btn');
 const modal = document.getElementById('sessionCompleteModal');
 const finalDuration = document.getElementById('finalDuration');
 const newSessionBtn = document.getElementById('newSessionBtn');
+const fullscreenBtn = document.getElementById('fullscreenBtn');
+const fullscreenIcon = document.getElementById('fullscreenIcon');
+const sessionContainer = document.querySelector('.session-container');
+const materialSelect = document.getElementById('materialSelect');
 
 // Initialize
 document.addEventListener('DOMContentLoaded', function () {
     setupEventListeners();
     updateDisplay(0);
+    setupFullscreenListeners();
 });
 
 function setupEventListeners() {
@@ -205,6 +210,7 @@ function formatDuration(totalSeconds) {
 
 async function saveSession(duration) {
     const endTime = new Date();
+    const materialId = materialSelect?.value || null;
 
     try {
         const response = await fetch(saveSessionUrl, {
@@ -217,7 +223,8 @@ async function saveSession(duration) {
                 session_type: mode,
                 duration: duration,
                 started_at: startTime.toISOString(),
-                ended_at: endTime.toISOString()
+                ended_at: endTime.toISOString(),
+                material_id: materialId
             })
         });
 
@@ -256,5 +263,52 @@ function playNotificationSound() {
         }, 200);
     } catch (e) {
         console.log('Audio not supported');
+    }
+}
+
+// ========================================
+// FULLSCREEN FUNCTIONALITY
+// ========================================
+
+function setupFullscreenListeners() {
+    fullscreenBtn?.addEventListener('click', toggleFullscreen);
+
+    // Listen for fullscreen change events
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+}
+
+function toggleFullscreen() {
+    const timerDisplay = document.getElementById('timerDisplay');
+
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        // Enter fullscreen
+        if (timerDisplay.requestFullscreen) {
+            timerDisplay.requestFullscreen();
+        } else if (timerDisplay.webkitRequestFullscreen) {
+            timerDisplay.webkitRequestFullscreen();
+        }
+    } else {
+        // Exit fullscreen
+        if (document.exitFullscreen) {
+            document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+        }
+    }
+}
+
+function handleFullscreenChange() {
+    const isFullscreen = document.fullscreenElement || document.webkitFullscreenElement;
+    const timerDisplay = document.getElementById('timerDisplay');
+
+    if (isFullscreen) {
+        timerDisplay.classList.add('fullscreen-mode');
+        fullscreenIcon.textContent = '⛶';
+        fullscreenIcon.style.transform = 'rotate(45deg)';
+    } else {
+        timerDisplay.classList.remove('fullscreen-mode');
+        fullscreenIcon.textContent = '⛶';
+        fullscreenIcon.style.transform = 'rotate(0deg)';
     }
 }
