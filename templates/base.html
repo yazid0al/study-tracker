@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,54 +11,119 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     {% load static %}
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=1">
 </head>
+
 <body>
     <nav class="navbar">
         <div class="nav-container">
-            <a href="{% url 'study_sessions:home' %}" class="nav-logo">
+            <a href="{% if user.is_authenticated %}{% url 'study_sessions:home' %}{% else %}{% url 'study_sessions:landing' %}{% endif %}"
+                class="nav-logo">
                 <span class="logo-icon">⏱️</span>
                 <span class="logo-text">StudyTracker</span>
             </a>
-            <div class="nav-links">
+            <div class="nav-links desktop-nav">
                 {% if user.is_authenticated %}
-                    <a href="{% url 'study_sessions:home' %}" class="nav-link">Home</a>
-                    <a href="{% url 'study_sessions:analytics' %}" class="nav-link">Analytics</a>
-                    <div class="nav-user">
-                        <span class="user-greeting">Hi, {{ user.username }}</span>
-                        <a href="{% url 'accounts:logout' %}" class="btn btn-outline btn-sm">Logout</a>
-                    </div>
+                <a href="{% url 'study_sessions:home' %}" class="nav-link" data-i18n="nav.dashboard">Dashboard</a>
+                <a href="{% url 'study_sessions:analytics' %}" class="nav-link" data-i18n="nav.analytics">Analytics</a>
+                <a href="{% url 'study_sessions:materials' %}" class="nav-link" data-i18n="nav.materials">Materials</a>
+                <a href="{% url 'study_sessions:profile' %}" class="nav-link" data-i18n="nav.profile">Profile</a>
+                <a href="{% url 'study_sessions:semesters' %}"
+                    class="nav-semester-link {% if active_semester %}active-semester-box{% endif %}"
+                    title="{% if active_semester %}Manage Semesters (Active: {{ active_semester.name }}){% else %}Select Semester{% endif %}">
+                    {% if active_semester %}
+                    {{ active_semester.name }}
+                    {% else %}
+                    <span data-i18n="nav.semesters">Semesters</span>
+                    {% endif %}
+                </a>
+                <div class="nav-user">
+                    <span class="user-greeting"><span data-i18n="nav.greeting">Hi,</span> {{ user.username }}</span>
+                    <a href="{% url 'accounts:logout' %}" class="btn btn-outline btn-sm"
+                        data-i18n="nav.logout">Logout</a>
+                </div>
                 {% else %}
-                    <a href="{% url 'accounts:login' %}" class="nav-link">Login</a>
-                    <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-sm">Sign Up</a>
+                <a href="{% url 'accounts:login' %}" class="nav-link" data-i18n="nav.login">Login</a>
+                <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-sm" data-i18n="nav.signup">Sign
+                    Up</a>
                 {% endif %}
+                <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+                    <span class="lang-icon">🌐</span>
+                    <span class="lang-label">عر</span>
+                </button>
                 <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
                     <span class="theme-icon">🌙</span>
                 </button>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-nav-links">
+                {% if user.is_authenticated %}
+                <div class="mobile-user-info">
+                    <span class="user-greeting"><span data-i18n="nav.greeting">Hi,</span> {{ user.username }}</span>
+
+                </div>
+                <a href="{% url 'study_sessions:home' %}" class="mobile-nav-link"
+                    data-i18n="nav.dashboard">Dashboard</a>
+                <a href="{% url 'study_sessions:analytics' %}" class="mobile-nav-link"
+                    data-i18n="nav.analytics">Analytics</a>
+                <a href="{% url 'study_sessions:materials' %}" class="mobile-nav-link"
+                    data-i18n="nav.materials">Materials</a>
+                <a href="{% url 'study_sessions:profile' %}" class="mobile-nav-link" data-i18n="nav.profile">Profile</a>
+                <a href="{% url 'study_sessions:semesters' %}" class="mobile-nav-link" {% if not active_semester %}data-i18n="nav.semesters"{% endif %}>
+                    {% if active_semester %}{{ active_semester.name }}{% else %}Semesters{% endif %}
+                </a>
+                <a href="{% url 'accounts:logout' %}" class="mobile-nav-link logout-link"
+                    data-i18n="nav.logout">Logout</a>
+                {% else %}
+                <a href="{% url 'accounts:login' %}" class="mobile-nav-link" data-i18n="nav.login">Login</a>
+                <a href="{% url 'accounts:register' %}" class="mobile-nav-link highlight-link"
+                    data-i18n="nav.signup">Sign Up</a>
+                {% endif %}
+                <div class="mobile-controls">
+                    <button class="lang-toggle-mobile" id="langToggleMobile">
+                        <span class="lang-icon">🌐</span>
+                        <span class="lang-label">عر</span>
+                    </button>
+                    <button class="theme-toggle-mobile" id="themeToggleMobile">
+                        <span class="theme-icon">🌙</span> Dark Mode
+                    </button>
+                </div>
             </div>
         </div>
     </nav>
 
     <main class="main-content">
         {% if messages %}
-            <div class="messages-container">
-                {% for message in messages %}
-                    <div class="alert alert-{{ message.tags }}">
-                        {{ message }}
-                        <button class="alert-close" onclick="this.parentElement.remove()">×</button>
-                    </div>
-                {% endfor %}
+        <div class="messages-container">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+                <button class="alert-close" onclick="this.parentElement.remove()">×</button>
             </div>
+            {% endfor %}
+        </div>
         {% endif %}
 
         {% block content %}{% endblock %}
     </main>
 
     <footer class="footer">
-        <p>&copy; 2026 StudyTracker. Track your progress, achieve your goals.</p>
+        <p data-i18n="footer.text">© 2026 StudyTracker. Track your progress, achieve your goals.</p>
     </footer>
 
-    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/translations.js' %}?v=1"></script>
+    <script src="{% static 'js/main.js' %}?v=1"></script>
+    <script src="{% static 'js/floating-session.js' %}?v=1"></script>
     {% block extra_js %}{% endblock %}
 </body>
+
 </html>

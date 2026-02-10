@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}Semesters - Study Tracker{% endblock %}
+
+{% block content %}
+<div class="materials-page">
+    <header class="materials-header">
+        <div class="header-content">
+            <h1 data-i18n="semesters.title">🎓 My Semesters</h1>
+            <p data-i18n="semesters.subtitle">Organize your study by semester</p>
+        </div>
+        <a href="{% url 'study_sessions:home' %}" class="btn btn-outline" data-i18n="semesters.back">← Back to
+            Dashboard</a>
+    </header>
+
+    <div class="materials-container">
+        <!-- Create new semester -->
+        <div class="add-material-card glass-card">
+            <h2 data-i18n="semesters.add_title">Create New Semester</h2>
+            <form action="{% url 'study_sessions:semester_create' %}" method="post" class="add-material-form">
+                {% csrf_token %}
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="semesterName" data-i18n="semesters.name_label">Semester Name</label>
+                        <input type="text" id="semesterName" name="name" class="form-input"
+                            placeholder="e.g., Fall 2026, Spring 2026"
+                            data-i18n-placeholder="semesters.name_placeholder" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-i18n="semesters.add_btn">Create Semester</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Semesters list -->
+        <div class="materials-list-section">
+            <h2 data-i18n="semesters.your_semesters">Your Semesters</h2>
+            {% if semesters %}
+            <div class="materials-grid">
+                {% for semester in semesters %}
+                <div class="material-card glass-card {% if semester.is_active %}semester-active{% endif %}">
+                    <div class="material-info">
+                        <div
+                            class="material-color-badge semester-badge {% if semester.is_active %}active-badge{% endif %}">
+                            {% if semester.is_active %}✓{% endif %}
+                        </div>
+                        <div class="semester-details">
+                            <span class="material-name">{{ semester.name }}</span>
+                            <span class="semester-meta">
+                                {{ semester.materials.count }} material{{ semester.materials.count|pluralize }} · {{ semester.sessions.count }} session{{ semester.sessions.count|pluralize }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="material-actions">
+                        {% if not semester.is_active %}
+                        <form action="{% url 'study_sessions:semester_switch' semester.id %}" method="post"
+                            class="inline-form">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-outline" title="Activate">Activate</button>
+                        </form>
+                        {% else %}
+                        <span class="active-label">Active</span>
+                        {% endif %}
+                        <button type="button" class="edit-btn" title="Edit"
+                            onclick="toggleEditForm({{ semester.id }})">✏️</button>
+                        <form action="{% url 'study_sessions:semester_delete' semester.id %}" method="post"
+                            class="delete-form">
+                            {% csrf_token %}
+                            <button type="submit" class="delete-btn" title="Delete"
+                                onclick="return confirm('Delete this semester and all its data?');">🗑️</button>
+                        </form>
+                    </div>
+
+                    <!-- Inline edit form -->
+                    <div class="material-edit-form" id="editForm-{{ semester.id }}" style="display: none;">
+                        <form action="{% url 'study_sessions:semester_edit' semester.id %}" method="post"
+                            class="edit-form-inner">
+                            {% csrf_token %}
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <input type="text" name="name" class="form-input" value="{{ semester.name }}"
+                                        required>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-sm">Save</button>
+                                <button type="button" class="btn btn-outline btn-sm"
+                                    onclick="toggleEditForm({{ semester.id }})">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state glass-card">
+                <div class="empty-icon">🎓</div>
+                <h3 data-i18n="semesters.empty_title">No semesters yet</h3>
+                <p data-i18n="semesters.empty_text">Create your first semester to organize your studies!</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function toggleEditForm(id) {
+        var form = document.getElementById('editForm-' + id);
+        if (form) {
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+    }
+</script>
+{% endblock %}

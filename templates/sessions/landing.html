@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block title %}StudyTracker - Track Your Study Sessions{% endblock %}
+
+{% block content %}
+<div class="landing-page">
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-badge" data-i18n="landing.badge">📚 Smart Study Tracking</div>
+            <h1 class="hero-title">
+                <span data-i18n="landing.title.1">Master Your </span><span class="text-gradient"
+                    data-i18n="landing.title.2">Study Habits</span>
+            </h1>
+            <p class="hero-subtitle" data-i18n="landing.subtitle">
+                Track every study session with precision timers, organize by material,
+                and gain powerful insights into your learning patterns.
+            </p>
+            <div class="hero-actions">
+                <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-lg hero-btn">
+                    <span data-i18n="landing.cta">Get Started Free</span>
+                    <span class="btn-arrow">→</span>
+                </a>
+                <a href="{% url 'accounts:login' %}" class="btn btn-outline btn-lg hero-btn" data-i18n="landing.signin">
+                    Sign In
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-card glass-card">
+                <div class="hero-timer-display">
+                    <span class="hero-timer-digits">01:24:37</span>
+                    <span class="hero-timer-label" data-i18n="landing.timer.label">Currently Studying...</span>
+                </div>
+                <div class="hero-stats-row">
+                    <div class="hero-stat">
+                        <span class="hero-stat-value">12.5h</span>
+                        <span class="hero-stat-label" data-i18n="landing.stat.week">This Week</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-value">23</span>
+                        <span class="hero-stat-label" data-i18n="landing.stat.sessions">Sessions</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-value">86%</span>
+                        <span class="hero-stat-label" data-i18n="landing.stat.focus">Focus Score</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="section-heading">
+            <h2><span data-i18n="landing.features.heading">Everything You Need to </span><span class="text-gradient"
+                    data-i18n="landing.features.heading.gradient">Study Smarter</span></h2>
+            <p data-i18n="landing.features.subheading">Powerful tools designed to help you build consistent study
+                habits.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card glass-card">
+                <div class="feature-icon">⏱️</div>
+                <h3 data-i18n="landing.feature1.title">Stopwatch & Timer</h3>
+                <p data-i18n="landing.feature1.desc">Use a free-running stopwatch for open study or set a countdown
+                    timer for focused sessions. Fullscreen mode keeps you distraction-free.</p>
+            </div>
+            <div class="feature-card glass-card">
+                <div class="feature-icon">📖</div>
+                <h3 data-i18n="landing.feature2.title">Material Tracking</h3>
+                <p data-i18n="landing.feature2.desc">Organize sessions by subject or material. Color-coded labels make
+                    it easy to see where your time goes at a glance.</p>
+            </div>
+            <div class="feature-card glass-card">
+                <div class="feature-icon">📊</div>
+                <h3 data-i18n="landing.feature3.title">Analytics & Insights</h3>
+                <p data-i18n="landing.feature3.desc">Visualize your study patterns with daily charts and material
+                    breakdowns. Track trends over weeks, months, or custom ranges.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works-section">
+        <div class="section-heading">
+            <h2><span data-i18n="landing.steps.heading">Get Started in </span><span class="text-gradient"
+                    data-i18n="landing.steps.heading.gradient">3 Simple Steps</span></h2>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3 data-i18n="landing.step1.title">Create Your Account</h3>
+                <p data-i18n="landing.step1.desc">Sign up in seconds — it's completely free.</p>
+            </div>
+            <div class="step-connector">
+                <span class="connector-line"></span>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3 data-i18n="landing.step2.title">Start a Session</h3>
+                <p data-i18n="landing.step2.desc">Pick a material, choose stopwatch or timer, and press start.</p>
+            </div>
+            <div class="step-connector">
+                <span class="connector-line"></span>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3 data-i18n="landing.step3.title">Review Your Progress</h3>
+                <p data-i18n="landing.step3.desc">Check your analytics dashboard to see how you're improving.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-card glass-card">
+            <h2 data-i18n="landing.cta.heading">Ready to Take Control of Your Study Time?</h2>
+            <p data-i18n="landing.cta.subheading">Join StudyTracker and build the habits that lead to success.</p>
+            <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-lg hero-btn">
+                <span data-i18n="landing.cta.button">Start Tracking Now</span>
+                <span class="btn-arrow">→</span>
+            </a>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

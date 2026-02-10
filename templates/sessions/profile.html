@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Profile - Study Tracker{% endblock %}
+
+{% block content %}
+<div class="main-content profile-page">
+    <div class="profile-header glass-card">
+        <div class="profile-meta">
+            <div class="user-avatar">
+                {{ user.username|first|upper }}
+            </div>
+            <div class="user-info">
+                <h1>{{ user.username }}</h1>
+                <p class="join-date" data-i18n="profile.joined">Joined {{ date_joined|date:"F Y" }}</p>
+            </div>
+        </div>
+        {% if active_semester %}
+        <div class="active-semester-badge">
+            <span class="badhe-label" data-i18n="profile.current_semester">Current Semester</span>
+            <span class="semester-name">{{ active_semester.name }}</span>
+        </div>
+        {% else %}
+        <div class="active-semester-badge inactive">
+            <span class="badhe-label">No Active Semester</span>
+            <a href="{% url 'study_sessions:semesters' %}" class="setup-link">Setup Now &rarr;</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card glass-card">
+            <div class="stat-icon">⏱️</div>
+            <div class="stat-info">
+                <div class="stat-value">{{ total_hours }}</div>
+                <div class="stat-label" data-i18n="profile.total_hours">Total Hours</div>
+            </div>
+        </div>
+        <div class="stat-card glass-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-info">
+                <div class="stat-value">{{ session_count }}</div>
+                <div class="stat-label" data-i18n="profile.sessions">Total Sessions</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-header">
+        <h2 data-i18n="profile.materials">Materials Progress</h2>
+    </div>
+
+    <div class="materials-list">
+        {% for material in materials %}
+        <div class="material-progress-card glass-card" style="border-left: 4px solid {{ material.color }}">
+            <div class="material-header">
+                <h3>{{ material.name }}</h3>
+                <span class="material-time">{{ material.duration_formatted }}</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-bg" style="background: {{ material.color }}; opacity: 0.1;"></div>
+                <div class="progress-bar-fill" style="width: 100%; background: {{ material.color }}"></div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-list-state">
+            <div class="empty-icon">📚</div>
+            <h3 data-i18n="profile.no_materials">No materials studied yet</h3>
+            <p data-i18n="profile.start_tracking">Start a session to track your progress!</p>
+            <a href="{% url 'study_sessions:new_session' %}" class="btn btn-primary"
+                data-i18n="profile.start_session">Start Session</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
