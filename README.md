@@ -155,7 +155,3 @@ Before deploying:
 ```bash
 python manage.py migrate
 ```
-
-## License
-
-No license has been specified for this repository. Add one if you want others to know how the project may be used or redistributed.
